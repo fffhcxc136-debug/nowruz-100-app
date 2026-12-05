@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; connect-src 'none';" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>چالش ۱۰۰ روزه تا عید نوروز ۱۴۰۶</title>
+
+  <!-- فونت فارسی وزیرمتن (نسخه کاملاً آفلاین محلی) -->
+  <link rel="stylesheet" href="./vendor/vazirmatn/Vazirmatn-font-face.css" />
+  <!-- استایل‌های کامپایل‌شده Tailwind CSS (کاملاً آفلاین) -->
+  <link rel="stylesheet" href="./vendor/tailwind.css" />
+  <!-- کتابخانه نمودار Chart.js (نسخه کاملاً آفلاین محلی) -->
+  <script src="./vendor/chart.umd.js"></script>
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    .tab-panel {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .breath-circle {
+      transition: transform 4s ease-in-out, background-color 1s ease;
+    }
+    .breath-inhale { transform: scale(1.45); }
+    .breath-hold { transform: scale(1.45); }
+    .breath-exhale {
+      transform: scale(1);
+      transition: transform 8s ease-in-out, background-color 1s ease;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .safe-top {
+      padding-top: max(0.625rem, env(safe-area-inset-top));
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+  <!-- چیدمان اصلی: سایدبار در دسکتاپ + محتوای اصلی -->
+  <div class="flex min-h-screen">
+
+    <!-- سایدبار جمع‌وجور دسکتاپ -->
+    <aside class="hidden md:flex flex-col w-64 shrink-0 sticky top-0 h-screen bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 p-4 justify-between z-30">
+      <div class="space-y-6">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-emerald-500/25">
+            ۱۰۰
+          </div>
+          <div>
+            <div class="font-black text-sm leading-tight">چالش ۱۰۰ روزه</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">تا عید نوروز ۱۴۰۶</div>
+          </div>
+        </div>
+
+        <nav class="space-y-1.5">
+          <button data-tab="today" onclick="switchTab('today')" class="desktop-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition">
+            <span class="text-lg">📋</span> امروز و وظایف
+          </button>
+          <button data-tab="map" onclick="switchTab('map')" class="desktop-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition">
+            <span class="text-lg">🗓️</span> نقشه ۱۰۰ روز و برنامه
+          </button>
+          <button data-tab="analytics" onclick="switchTab('analytics')" class="desktop-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition">
+            <span class="text-lg">📈</span> نمودار و تحلیل هوشمند
+          </button>
+          <button data-tab="sos" onclick="switchTab('sos')" class="desktop-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition">
+            <span class="text-lg">🚨</span> اضطراری SOS
+          </button>
+          <button data-tab="activity" onclick="switchTab('activity')" class="desktop-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition">
+            <span class="text-lg">⚙️</span> فعالیت‌ها و پشتیبان
+          </button>
+        </nav>
+      </div>
+
+      <!-- کارت وضعیت ذخیره آفلاین در پایین سایدبار -->
+      <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 space-y-2">
+        <div id="sync-status-desktop" class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          ذخیره آفلاین روی گوشی ✓
+        </div>
+        <button onclick="switchTab('activity')" class="w-full py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-bold transition">
+          💾 مدیریت پشتیبان‌گیری
+        </button>
+      </div>
+    </aside>
+
+    <!-- ستون محتوای اصلی -->
+    <div class="flex-1 flex flex-col min-w-0 pb-24 md:pb-10">
+
+      <!-- هدر ثابت بالا با شمارش معکوس زنده تا نوروز ۱۴۰۶ -->
+      <header class="sticky top-0 z-30 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800 px-4 pb-2.5 safe-top">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+          <!-- لوگو موبایل + وضعیت ذخیره -->
+          <div class="flex items-center gap-2.5">
+            <div class="md:hidden w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-emerald-500/20">
+              ۱۰۰
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-xs sm:text-sm">تا نوروز ۱۴۰۶:</span>
+                <div class="flex items-center gap-1 font-mono text-xs sm:text-sm font-black text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg">
+                  <span id="cd-days">---</span><span class="text-[10px] font-sans font-bold">روز</span>
+                  <span>:</span>
+                  <span id="cd-hours">--</span><span>:</span><span id="cd-mins">--</span><span>:</span><span id="cd-secs" class="text-amber-500">--</span>
+                </div>
+              </div>
+              <div id="sync-status-mobile" class="md:hidden flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                ذخیره آفلاین روی گوشی ✓
+              </div>
+            </div>
+          </div>
+
+          <!-- دکمه‌های سریع هدر -->
+          <div class="flex items-center gap-1.5">
+            <button onclick="switchTab('sos')" class="px-2.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-md shadow-rose-500/25 transition active:scale-95 flex items-center gap-1">
+              <span>🚨</span>
+              <span class="hidden sm:inline">SOS</span>
+            </button>
+            <button onclick="toggleTheme()" title="تغییر تم" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm transition">
+              <span id="theme-icon">☀️</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- بدنه صفحات -->
+      <main class="max-w-5xl w-full mx-auto px-3.5 sm:px-6 pt-4 space-y-5">
+
+        <!-- ==================== تب ۱: امروز (مدیریت مستقل هر روز) ==================== -->
+        <section id="tab-today" class="tab-panel space-y-4">
+
+          <!-- نوار انتخابگر روز ۱ تا ۱۰۰ -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="changeActiveDay(-1)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition active:scale-95">
+                ◀ روز قبل
+              </button>
+
+              <div class="text-center">
+                <div class="flex items-center justify-center gap-2">
+                  <span class="font-black text-base sm:text-lg text-emerald-600 dark:text-emerald-400">روز <span id="today-day-num">۱</span> از ۱۰۰</span>
+                  <select id="quick-day-select" onchange="jumpToDay(Number(this.value))" class="rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold px-1.5 py-1 focus:outline-none">
+                    <!-- با JS پر می‌شود -->
+                  </select>
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <span id="today-jalali-date">۱۴ آذر ۱۴۰۵</span> • <span id="today-phase-name" class="font-bold text-slate-700 dark:text-slate-300">پله ۱</span>
+                </div>
+              </div>
+
+              <button onclick="changeActiveDay(1)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition active:scale-95">
+                روز بعد ▶
+              </button>
+            </div>
+
+            <!-- نوار امتیاز روز -->
+            <div class="flex items-center gap-3 pt-1">
+              <div class="flex-1 h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="today-score-bar" class="h-full bg-gradient-to-l from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <span id="today-score-text" class="text-xs font-black text-emerald-600 dark:text-emerald-400 w-12 text-left">۰٪</span>
+              <button onclick="goToCalculatedToday()" class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold hover:bg-sky-500/25 transition">
+                امروز
+              </button>
+            </div>
+          </div>
+
+          <!-- چک‌لیست ۴ عادت اصلی همان روز -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+                <span>⚡</span> ۴ عادت اصلی این روز
+              </h2>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">ذخیره مستقل برای روز <span id="habits-day-label">۱</span></span>
+            </div>
+            <div id="today-habits-container" class="space-y-2.5">
+              <!-- با JS پر می‌شود -->
+            </div>
+          </div>
+
+          <!-- لیست وظایف اختصاصی همان روز -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+                <span>🎯</span> وظایف اختصاصی روز <span id="tasks-day-label">۱</span>
+              </h2>
+              <span id="tasks-progress-badge" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">۰ از ۰ انجام شده</span>
+            </div>
+
+            <!-- فرم افزودن وظیفه جدید -->
+            <form onsubmit="addTaskForActiveDay(event)" class="flex gap-2">
+              <input id="new-task-input" type="text" placeholder="وظیفه جدید برای امروز بنویس (مثلاً: مطالعه ۳۰ صفحه)..." class="flex-1 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button type="submit" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-md shadow-emerald-500/20 transition active:scale-95 shrink-0">
+                + افزودن
+              </button>
+            </form>
+
+            <!-- پیشنهاد سریع ۳ کار مهم -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="quickAddTask('آماده کردن لباس ورزشی شب قبل')" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">+ لباس ورزشی شب قبل</button>
+              <button type="button" onclick="quickAddTask('نوشیدن ۸ لیوان آب')" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">+ ۸ لیوان آب</button>
+              <button type="button" onclick="quickAddTask('۲۰ دقیقه مطالعه یا یادگیری')" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500/15 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">+ ۲۰ دقیقه مطالعه</button>
+            </div>
+
+            <!-- لیست وظایف -->
+            <div id="today-tasks-list" class="space-y-2">
+              <!-- با JS پر می‌شود -->
+            </div>
+          </div>
+
+          <!-- حال روحی، محرک‌ها و یادداشت روزانه -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <!-- حال روحی / انرژی ۱ تا ۵ -->
+            <div>
+              <div class="font-extrabold text-sm mb-2.5 flex items-center gap-2">
+                <span>🔋</span> سطح انرژی و حال روحی امروز
+              </div>
+              <div id="mood-selector" class="grid grid-cols-5 gap-2">
+                <!-- با JS پر می‌شود -->
+              </div>
+            </div>
+
+            <!-- محرک‌های وسوسه -->
+            <div>
+              <div class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                <span>🧠</span> محرک‌های امروز (برای تحلیل دقیق هوشمند)
+              </div>
+              <div id="today-triggers" class="flex flex-wrap gap-1.5">
+                <!-- با JS پر می‌شود -->
+              </div>
+            </div>
+
+            <!-- یادداشت روزانه -->
+            <div>
+              <div class="font-extrabold text-sm mb-2 flex items-center gap-2">
+                <span>📝</span> یادداشت و گزارش این روز
+              </div>
+              <textarea id="today-note" rows="3" placeholder="حس امروزت، شرایط دویدن، سفر روستا یا دلیل لغزش را بنویس..." class="w-full rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              <div class="flex justify-end mt-2">
+                <button onclick="saveTodayNote()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-md shadow-emerald-500/20 transition">
+                  ذخیره یادداشت ✓
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== تب ۲: نقشه ۱۰۰ روز و برنامه تمرین ==================== -->
+        <section id="tab-map" class="tab-panel hidden space-y-5">
+          <!-- گرید تعاملی ۱۰۰ روز -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="font-extrabold text-base sm:text-lg">🗓️ نقشه تعاملی ۱۰۰ روزه تا نوروز</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">روی هر روز کلیک کن تا مستقیم به صفحه همان روز بروی و عادت‌ها و وظایفش را ویرایش کنی.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                <span class="px-2 py-1 rounded-lg bg-emerald-500 text-white">۸۰-۱۰۰٪</span>
+                <span class="px-2 py-1 rounded-lg bg-amber-500 text-white">۴۰-۷۹٪</span>
+                <span class="px-2 py-1 rounded-lg bg-rose-500 text-white">لغزش/کم</span>
+                <span class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-500">ثبت‌نشده</span>
+              </div>
+            </div>
+            <div id="grid-100-container" class="space-y-5">
+              <!-- با JS پر می‌شود -->
+            </div>
+          </div>
+
+          <!-- تایمر تمرین هوازی روستا (۱۵ دقیقه) -->
+          <div class="bg-gradient-to-br from-amber-500/10 via-white to-white dark:from-amber-500/10 dark:via-slate-900 dark:to-slate-900 rounded-3xl p-5 border border-amber-500/30 shadow-sm space-y-4">
+            <div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-extrabold mb-1.5">
+                🏡 پلن B سفر به روستا / هوای بارانی
+              </span>
+              <h2 class="font-extrabold text-base sm:text-lg">تایمر تمرین هوازی ۱۵ دقیقه‌ای در اتاق</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">۳ دور × ۵ حرکت (۴۵ ثانیه اجرا + ۱۵ ثانیه استراحت با بوق صوتی)</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+              <div class="bg-slate-900 text-white rounded-3xl p-5 text-center border border-slate-700 shadow-lg">
+                <div id="wo-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-2">آماده شروع</div>
+                <div id="wo-ex-name" class="text-lg font-extrabold text-amber-300">۱. پروانه (Jumping Jacks)</div>
+                <div id="wo-round" class="text-xs text-slate-400 mt-1 mb-3">دور ۱ از ۳</div>
+                <div id="wo-timer" class="text-5xl font-black font-mono mb-4">00:45</div>
+                <div class="flex justify-center gap-2.5">
+                  <button id="wo-btn" onclick="toggleWorkoutTimer()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold transition shadow-lg shadow-emerald-500/25">▶ شروع تمرین</button>
+                  <button onclick="resetWorkoutTimer()" class="px-4 py-2.5 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-bold transition">↺ ریست</button>
+                </div>
+              </div>
+              <div id="wo-list" class="space-y-2">
+                <!-- با JS پر می‌شود -->
+              </div>
+            </div>
+          </div>
+
+          <!-- خلاصه ۴ پله دویدن -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-black text-emerald-500 mb-1">پله ۱ (روز ۱ تا ۱۵)</div>
+              <div class="font-bold text-sm mb-1">شکستن چرت ۶ تا ۷ صبح</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">۱۵ تا ۲۰ دقیقه ترکیب ۲ دقیقه پیاده‌روی تند + ۱ دقیقه دویدن آرام.</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-black text-sky-500 mb-1">پله ۲ (روز ۱۶ تا ۳۵)</div>
+              <div class="font-bold text-sm mb-1">ایجاد ریتم و حذف محرک‌ها</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">۲۵ دقیقه ترکیب ۱ دقیقه پیاده‌روی + ۲ دقیقه دویدن (۴ روز در هفته).</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-black text-amber-500 mb-1">پله ۳ (روز ۳۶ تا ۶۵)</div>
+              <div class="font-bold text-sm mb-1">عبور از مرز ۶۶ روز</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">۳۰ دقیقه دویدن پیوسته با ریتم متوسط + اجرای قطعی قانون ۱۵ دقیقه.</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs font-black text-purple-500 mb-1">پله ۴ (روز ۶۶ تا ۱۰۰)</div>
+              <div class="font-bold text-sm mb-1">هویت جدید و آمادگی نوروز</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">۳۵ تا ۴۵ دقیقه دویدن قدرتی + حفظ نظم ساعت ۶ صبح تا ۱ فروردین.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== تب ۳: نمودار ۱۰۰ روزه و تحلیل هوشمند آفلاین ==================== -->
+        <section id="tab-analytics" class="tab-panel hidden space-y-5">
+
+          <!-- کارت‌های آماری کلیدی -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 text-center">
+              <div class="text-xl mb-1">🔥</div>
+              <div id="an-streak" class="text-lg font-black text-amber-500">۰ روز</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">رکورد متوالی</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 text-center">
+              <div class="text-xl mb-1">🏃</div>
+              <div id="an-run-mins" class="text-lg font-black text-emerald-500">۰ دقیقه</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">مجموع ورزش</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 text-center">
+              <div class="text-xl mb-1">✅</div>
+              <div id="an-tasks-done" class="text-lg font-black text-sky-500">۰ کار</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">وظایف انجام‌شده</div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 text-center">
+              <div class="text-xl mb-1">🛡️</div>
+              <div id="an-clean-days" class="text-lg font-black text-purple-500">۰ روز</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">روزهای پاک</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 text-center">
+              <div class="text-xl mb-1">🎯</div>
+              <div id="an-avg-score" class="text-lg font-black text-emerald-600 dark:text-emerald-400">۰٪</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">میانگین کل</div>
+            </div>
+          </div>
+
+          <!-- نمودار جامع تمام ۱۰۰ روز در یک صفحه -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-extrabold text-sm sm:text-base">📊 نمودار روند کامل هر ۱۰۰ روز (۰ تا ۱۰۰٪)</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">برای دیدن جزئیات هر روز، روی نمودار افقی اسکرول کن یا روی ستون‌ها بزن.</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="setChartView('bar')" id="btn-chart-bar" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-white text-xs font-bold">میله‌ای</button>
+                <button onclick="setChartView('line')" id="btn-chart-line" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">خطی</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto pb-2">
+              <div class="min-w-[900px] h-64">
+                <canvas id="chart-100-days"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- نمودار تفکیکی درصد موفقیت هر عادت -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h2 class="font-extrabold text-sm sm:text-base">🧩 تفکیک درصد موفقیت در هر عادت و وظایف</h2>
+            <div class="h-60">
+              <canvas id="chart-breakdown"></canvas>
+            </div>
+          </div>
+
+          <!-- بخش مربی و تحلیلگر هوشمند (نسخه ۱۰۰٪ آفلاین روی گوشی) -->
+          <div class="bg-gradient-to-br from-indigo-500/10 via-white to-emerald-500/10 dark:from-indigo-950/40 dark:via-slate-900 dark:to-emerald-950/30 rounded-3xl p-5 border border-indigo-500/30 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold mb-1.5">
+                  ✨ مربی و تحلیلگر هوشمند (کاملاً آفلاین)
+                </div>
+                <h2 class="font-extrabold text-base sm:text-lg">تحلیل دقیق عملکرد و کشف الگوهای تو</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">بدون نیاز به اینترنت، آمارها، روزهای روستا، محرک‌ها و نظم خواب را تحلیل و راهکار عملی ارائه می‌دهد.</p>
+              </div>
+              <button id="ai-analyze-btn" onclick="runAiAnalysis()" class="px-5 py-3 rounded-2xl bg-gradient-to-l from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-indigo-500/25 transition active:scale-95 shrink-0 flex items-center justify-center gap-2">
+                <span>🧠</span> تحلیل هوشمند عملکرد من
+              </button>
+            </div>
+
+            <!-- خروجی تحلیل هوشمند -->
+            <div id="ai-result-box" class="hidden rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-indigo-200 dark:border-indigo-800/60 p-4 text-xs sm:text-sm leading-7 whitespace-pre-line text-slate-800 dark:text-slate-200"></div>
+
+            <!-- کادر پرسش سریع از مربی آفلاین -->
+            <div class="pt-3 border-t border-indigo-500/20 space-y-2.5">
+              <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-300">💬 راهنمایی سریع بر اساس آمار واقعی تو:</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="quickCoachAsk('خواب و بیداری ۶ صبح')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:border-indigo-500 transition">⏰ بیداری ۶ صبح</button>
+                <button type="button" onclick="quickCoachAsk('دویدن و سفر روستا')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:border-indigo-500 transition">🏃 دویدن و روستا</button>
+                <button type="button" onclick="quickCoachAsk('مدیریت وسوسه و محرک‌ها')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:border-indigo-500 transition">🛡️ کنترل وسوسه</button>
+                <button type="button" onclick="quickCoachAsk('گوشی در تخت و ساعت ۲۲:۳۰')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:border-indigo-500 transition">🌙 خاموشی ۲۲:۳۰</button>
+              </div>
+              <form onsubmit="askAiCoach(event)" class="flex gap-2">
+                <input id="ai-question-input" type="text" placeholder="مثلاً: چرا دویدنم کم شد؟ یا برای خواب و وسوسه چه کنم؟" class="flex-1 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button id="ai-ask-btn" type="submit" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition shrink-0">
+                  دریافت راهکار
+                </button>
+              </form>
+              <div id="ai-qa-box" class="hidden rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 p-4 text-xs sm:text-sm leading-7 whitespace-pre-line text-slate-800 dark:text-slate-200"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== تب ۴: اضطراری SOS (قانون ۱۵ دقیقه) ==================== -->
+        <section id="tab-sos" class="tab-panel hidden space-y-5">
+          <div class="bg-gradient-to-br from-rose-500/15 via-white to-white dark:from-rose-950/40 dark:via-slate-900 dark:to-slate-900 rounded-3xl p-5 border border-rose-500/30 shadow-sm space-y-5">
+            <div class="text-center max-w-lg mx-auto">
+              <span class="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-extrabold mb-2">🚨 قانون ۱۵ دقیقه</span>
+              <h2 class="text-xl font-black mb-1.5">فقط ۱۵ دقیقه صبر کن؛ موج وسوسه می‌گذرد!</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-300">الان فضا را عوض کن، تایمر را بزن و تنفس عمیق بکش.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-center">
+              <!-- تایمر و تنفس ۴-۷-۸ -->
+              <div class="bg-slate-900 text-white rounded-3xl p-5 text-center border border-rose-500/30 shadow-xl space-y-4">
+                <div id="sos-timer" class="text-6xl font-black font-mono tracking-wider">15:00</div>
+                <div class="flex justify-center gap-2.5">
+                  <button id="sos-btn" onclick="toggleSosTimer()" class="px-5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold shadow-lg shadow-rose-500/30 transition">▶ شروع ۱۵ دقیقه</button>
+                  <button onclick="resetSosTimer()" class="px-4 py-2.5 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-bold transition">↺ ریست</button>
+                </div>
+
+                <!-- تنفس ۴-۷-۸ -->
+                <div class="pt-4 border-t border-slate-700/80 flex flex-col items-center">
+                  <div class="text-xs font-bold text-slate-300 mb-4">تمرین تنفس ۴-۷-۸</div>
+                  <div id="breath-circle" class="breath-circle w-20 h-20 rounded-full bg-sky-500/30 border-2 border-sky-400 flex items-center justify-center">
+                    <span id="breath-text" class="text-[11px] font-extrabold text-white">آماده</span>
+                  </div>
+                  <button id="breath-btn" onclick="toggleBreathing()" class="mt-6 px-4 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-bold transition">
+                    شروع راهنمای تنفس
+                  </button>
+                </div>
+              </div>
+
+              <!-- چک‌لیست ۵ اقدام فوری + دکمه ثبت پیروزی -->
+              <div class="space-y-3">
+                <h3 class="font-extrabold text-sm">۵ اقدام فوری:</h3>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="checkbox" class="w-5 h-5 accent-emerald-500" />
+                  <span class="text-xs sm:text-sm font-bold">۱. همین الان از اتاق برو بیرون (پیش خانواده یا حیاط)</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="checkbox" class="w-5 h-5 accent-emerald-500" />
+                  <span class="text-xs sm:text-sm font-bold">۲. یک لیوان آب سرد بخور و صورتت را با آب سرد بشور</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="checkbox" class="w-5 h-5 accent-emerald-500" />
+                  <span class="text-xs sm:text-sm font-bold">۳. ۱۰ تا شنا سوئدی یا ۲۰ تا پروانه برو</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="checkbox" class="w-5 h-5 accent-emerald-500" />
+                  <span class="text-xs sm:text-sm font-bold">۴. گوشی را در اتاق دیگر بگذار</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <input type="checkbox" class="w-5 h-5 accent-emerald-500" />
+                  <span class="text-xs sm:text-sm font-bold">۵. به هویت جدیدت در نوروز ۱۴۰۶ فکر کن</span>
+                </label>
+
+                <button onclick="recordSosVictory()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow-lg shadow-emerald-500/25 transition active:scale-95">
+                  🛡️ عبور موفق از وسوسه ✓ (ثبت در گزارش امروز)
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== تب ۵: تاریخچه فعالیت‌ها و تنظیمات ==================== -->
+        <section id="tab-activity" class="tab-panel hidden space-y-5">
+
+          <!-- کارت وضعیت آفلاین -->
+          <div class="bg-gradient-to-br from-emerald-500/10 via-white to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 rounded-3xl p-5 border border-emerald-500/30 shadow-sm space-y-2">
+            <h2 class="font-extrabold text-base flex items-center gap-2">✈️ نسخه ۱۰۰٪ آفلاین اندروید</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-6">
+              تمامی اطلاعات، عادت‌ها، یادداشت‌ها، نمودارها و مربی هوشمند این برنامه بدون نیاز به اینترنت و به‌صورت دائمی روی حافظه داخلی گوشی ذخیره می‌شوند. برای اطمینان هنگام تعویض گوشی، هر هفته یک پشتیبان تهیه کن.
+            </p>
+          </div>
+
+          <!-- تنظیمات تاریخ شروع و پشتیبان‌گیری -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">⚙️ تنظیمات چالش و پشتیبان‌گیری</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">تاریخ شروع چالش (میلادی برای محاسبه خودکار روز):</label>
+                <div class="flex gap-2">
+                  <input type="date" id="start-date-input" class="flex-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono" />
+                  <button onclick="updateStartDate()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">ذخیره</button>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-2.5">
+                <div class="text-xs font-bold text-slate-500 dark:text-slate-400">پشتیبان‌گیری (فایل یا متن برای موبایل) و بازنشانی:</div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="copyBackupText()" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">📋 کپی پشتیبان</button>
+                  <button onclick="openRestoreTextModal()" class="px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold">📥 بازگردانی متن</button>
+                  <button onclick="exportData()" class="px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold">⬇️ فایل JSON</button>
+                  <label class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">
+                    ⬆️ ورود JSON
+                    <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+                  </label>
+                  <button onclick="openResetModal()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white text-xs font-bold transition">🗑️ ریست کل</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- تاریخچه کامل تمام فعالیت‌ها (Activity Log) -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-extrabold text-sm sm:text-base flex items-center gap-2">📜 تاریخچه کامل فعالیت‌ها (Activity Log)</h2>
+              <select id="log-filter-type" onchange="renderActivityLog()" class="rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-bold">
+                <option value="all">همه فعالیت‌ها</option>
+                <option value="habit">عادت‌های روزانه</option>
+                <option value="task">وظایف روزانه</option>
+                <option value="sos">پیروزی‌های SOS</option>
+                <option value="note">یادداشت و حال روحی</option>
+              </select>
+            </div>
+            <div id="activity-log-list" class="space-y-2 max-h-[420px] overflow-y-auto pl-1">
+              <!-- با JS پر می‌شود -->
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- نوار ناوبری پایین صفحه (موبایل - App-like) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-2 pt-1.5 safe-bottom">
+    <div class="grid grid-cols-5 gap-1">
+      <button data-tab="today" onclick="switchTab('today')" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-2xl text-[10px] font-bold transition">
+        <span class="text-lg">📋</span>
+        <span>امروز</span>
+      </button>
+      <button data-tab="map" onclick="switchTab('map')" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-2xl text-[10px] font-bold transition">
+        <span class="text-lg">🗓️</span>
+        <span>۱۰۰ روز</span>
+      </button>
+      <button data-tab="analytics" onclick="switchTab('analytics')" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-2xl text-[10px] font-bold transition">
+        <span class="text-lg">📈</span>
+        <span>تحلیل</span>
+      </button>
+      <button data-tab="sos" onclick="switchTab('sos')" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-2xl text-[10px] font-bold transition">
+        <span class="text-lg">🚨</span>
+        <span>SOS</span>
+      </button>
+      <button data-tab="activity" onclick="switchTab('activity')" class="mobile-nav-btn flex flex-col items-center py-1.5 rounded-2xl text-[10px] font-bold transition">
+        <span class="text-lg">⚙️</span>
+        <span>تنظیمات</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- مودال بازگردانی از متن پشتیبان (مخصوص اندروید) -->
+  <div id="restore-text-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base">📥 بازگردانی اطلاعات از متن پشتیبان</h3>
+        <button onclick="closeRestoreTextModal()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">✕</button>
+      </div>
+      <textarea id="restore-json-textarea" rows="6" placeholder="متن JSON پشتیبان را اینجا جای‌گذاری (Paste) کن..." class="w-full rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" dir="ltr"></textarea>
+      <div class="flex gap-2">
+        <button onclick="closeRestoreTextModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs">انصراف</button>
+        <button onclick="confirmRestoreText()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-white font-bold text-xs">بازگردانی ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تایید ریست کل داده‌ها -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-4 text-center">
+      <div class="text-3xl">⚠️</div>
+      <h3 class="font-extrabold text-base">پاک کردن تمام اطلاعات؟</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        همه عادت‌ها، وظایف روزانه، یادداشت‌ها و تاریخچه فعالیت‌ها پاک می‌شوند. بهتر است قبلش پشتیبان بگیری.
+      </p>
+      <div class="flex gap-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs">انصراف</button>
+        <button onclick="confirmResetData()" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-bold text-xs">بله، پاک کن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- پیام Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-bold shadow-xl border border-white/10">
+    ذخیره شد
+  </div>
+
+  <script>
+    // ==================== ثابت‌ها و کلید ذخیره‌سازی آفلاین ====================
+    const STORAGE_KEY = 'nowruz_100_offline_state_v1';
+    const TRIGGERS = ['تنهایی', 'خستگی', 'گوشی در تخت', 'استرس', 'بیکاری', 'سفر به روستا', 'دیر خوابیدن', 'اینستاگرام/اکسپلور'];
+    const MOODS = [
+      { val: 1, icon: '😫', label: 'خیلی کم' },
+      { val: 2, icon: '😕', label: 'کم' },
+      { val: 3, icon: '😐', label: 'معمولی' },
+      { val: 4, icon: '🙂', label: 'خوب' },
+      { val: 5, icon: '🔥', label: 'عالی' }
+    ];
+    const WORKOUT_EXERCISES = [
+      { name: 'پروانه (Jumping Jacks)', desc: 'گرم کردن کل بدن و بالا بردن ضربان قلب' },
+      { name: 'زانو بلند درجا (High Knees)', desc: 'جایگزین عالی برای دویدن در فضای بسته' },
+      { name: 'اسکات وزن بدن (Squats)', desc: 'تقویت پاها و عضلات پایین‌تنه' },
+      { name: 'شنا سوئدی (Push-ups)', desc: 'تقویت بالاتنه (یا روی زانو)' },
+      { name: 'پلانک (Plank)', desc: 'تقویت میان‌تنه با تنفس منظم' }
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toFaNum(n) {
+      return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function getJalaliDateForDay(dayNum) {
+      const offset = dayNum - 1;
+      let d = 14 + offset;
+      if (d <= 30) return `${toFaNum(d)} آذر ۱۴۰۵`;
+      d -= 30;
+      if (d <= 30) return `${toFaNum(d)} دی ۱۴۰۵`;
+      d -= 30;
+      if (d <= 30) return `${toFaNum(d)} بهمن ۱۴۰۵`;
+      d -= 30;
+      if (d <= 29) return `${toFaNum(d)} اسفند ۱۴۰۵`;
+      d -= 29;
+      return `${toFaNum(d)} فروردین ۱۴۰۶`;
+    }
+
+    function getPhaseInfo(dayNum) {
+      if (dayNum <= 15) return 'پله ۱: شکستن چرت صبحگاهی';
+      if (dayNum <= 35) return 'پله ۲: ایجاد ریتم و حذف محرک‌ها';
+      if (dayNum <= 65) return 'پله ۳: عبور از مرز ۶۶ روز';
+      return 'پله ۴: هویت جدید تا نوروز';
+    }
+
+    const todayISO = new Date().toISOString().split('T')[0];
+    let appState = {
+      startDate: todayISO,
+      theme: 'dark',
+      days: {},
+      activityLog: []
+    };
+
+    let activeDay = 1;
+    let currentTab = 'today';
+    let chart100Instance = null;
+    let chartBreakdownInstance = null;
+    let chartViewType = 'bar';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function setSyncUI(status) {
+      const htmlDesktop = status === 'saved'
+        ? `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ذخیره آفلاین روی گوشی ✓`
+        : `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> در حال ذخیره...`;
+      const htmlMobile = status === 'saved'
+        ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ذخیره آفلاین روی گوشی ✓`
+        : `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> در حال ذخیره...`;
+
+      const elD = document.getElementById('sync-status-desktop');
+      const elM = document.getElementById('sync-status-mobile');
+      if (elD) elD.innerHTML = htmlDesktop;
+      if (elM) elM.innerHTML = htmlMobile;
+    }
+
+    // ==================== ذخیره‌سازی ۱۰۰٪ آفلاین روی گوشی (localStorage) ====================
+    function loadFromLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            appState.startDate = parsed.startDate || todayISO;
+            appState.theme = parsed.theme || 'dark';
+            appState.days = parsed.days || {};
+            appState.activityLog = Array.isArray(parsed.activityLog) ? parsed.activityLog : [];
+          }
+        }
+      } catch (e) {
+        console.error('خطا در خواندن حافظه محلی:', e);
+      }
+      applyTheme(appState.theme);
+      activeDay = getCalculatedTodayDay();
+      setSyncUI('saved');
+    }
+
+    function saveToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        setSyncUI('saved');
+      } catch (e) {
+        console.error('خطا در ذخیره محلی:', e);
+        showToast('خطا در ذخیره روی حافظه گوشی');
+      }
+    }
+
+    function scheduleSave() {
+      saveToLocal();
+    }
+
+    function getCalculatedTodayDay() {
+      const start = new Date(appState.startDate + 'T00:00:00');
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24)) + 1;
+      return Math.max(1, Math.min(100, diff));
+    }
+
+    function getDayData(dayNum) {
+      const key = String(dayNum);
+      if (!appState.days[key]) {
+        appState.days[key] = {
+          habits: {},
+          runMinutes: 0,
+          tasks: [],
+          mood: 0,
+          triggers: [],
+          note: ''
+        };
+      }
+      if (!appState.days[key].tasks) appState.days[key].tasks = [];
+      if (!appState.days[key].triggers) appState.days[key].triggers = [];
+      if (!appState.days[key].habits) appState.days[key].habits = {};
+      return appState.days[key];
+    }
+
+    function computeDayScore(dayNum) {
+      const d = appState.days[String(dayNum)];
+      if (!d) return null;
+      const h = d.habits || {};
+      const hasAnyHabit = Boolean(h.wake || h.run || h.phone || h.clean);
+      const hasTasks = d.tasks && d.tasks.length > 0;
+      if (!hasAnyHabit && !hasTasks) return null;
+
+      let habitPoints = 0;
+      if (h.wake === 'done') habitPoints += 25;
+      if (h.run === 'done') habitPoints += 25;
+      else if (h.run === 'village') habitPoints += 22;
+      if (h.phone === 'done') habitPoints += 25;
+      if (h.clean === 'done') habitPoints += 25;
+
+      if (!hasTasks) return Math.round(habitPoints);
+
+      const doneTasks = d.tasks.filter(t => t.done).length;
+      const taskScore = (doneTasks / d.tasks.length) * 20;
+      return Math.round((habitPoints * 0.8) + taskScore);
+    }
+
+    function logActivity(type, text, dayNum = activeDay) {
+      const now = new Date();
+      const hh = toFaNum(String(now.getHours()).padStart(2, '0'));
+      const mm = toFaNum(String(now.getMinutes()).padStart(2, '0'));
+      appState.activityLog.unshift({
+        id: Date.now() + Math.random().toString(36).slice(2, 6),
+        ts: `${hh}:${mm}`,
+        day: dayNum,
+        type,
+        text
+      });
+      if (appState.activityLog.length > 250) {
+        appState.activityLog = appState.activityLog.slice(0, 250);
+      }
+    }
+
+    // ==================== ناوبری و تم ====================
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (theme === 'dark') {
+        html.classList.add('dark');
+        icon.textContent = '☀️';
+      } else {
+        html.classList.remove('dark');
+        icon.textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(appState.theme);
+      scheduleSave();
+      if (currentTab === 'analytics') renderCharts();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.desktop-nav-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = `desktop-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold transition ${
+          active ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/20' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.className = `mobile-nav-btn flex flex-col items-center py-1.5 rounded-2xl text-[10px] font-bold transition ${
+          active ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10' : 'text-slate-500 dark:text-slate-400'
+        }`;
+      });
+
+      if (tab === 'map') renderMap100();
+      if (tab === 'analytics') renderAnalytics();
+      if (tab === 'activity') renderActivityLog();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== تب ۱: امروز (عملیات و رندر) ====================
+    function populateQuickDaySelect() {
+      const sel = document.getElementById('quick-day-select');
+      if (sel.options.length === 100) {
+        sel.value = String(activeDay);
+        return;
+      }
+      let html = '';
+      for (let i = 1; i <= 100; i++) {
+        html += `<option value="${i}">روز ${toFaNum(i)}</option>`;
+      }
+      sel.innerHTML = html;
+      sel.value = String(activeDay);
+    }
+
+    function changeActiveDay(delta) {
+      activeDay = Math.max(1, Math.min(100, activeDay + delta));
+      renderToday();
+    }
+
+    function jumpToDay(dayNum) {
+      activeDay = Math.max(1, Math.min(100, dayNum));
+      renderToday();
+    }
+
+    function goToCalculatedToday() {
+      activeDay = getCalculatedTodayDay();
+      renderToday();
+      showToast(`بازگشت به امروز (روز ${toFaNum(activeDay)})`);
+    }
+
+    function openDayFromMap(dayNum) {
+      activeDay = dayNum;
+      switchTab('today');
+      renderToday();
+    }
+
+    function setHabit(key, val, label) {
+      const d = getDayData(activeDay);
+      if (d.habits[key] === val) {
+        delete d.habits[key];
+      } else {
+        d.habits[key] = val;
+        logActivity('habit', `${label} (${val === 'done' ? 'انجام شد' : val === 'village' ? 'پلن روستا' : 'نشد/لغزش'})`);
+      }
+      renderToday();
+      scheduleSave();
+    }
+
+    function updateRunMinutes(val) {
+      const d = getDayData(activeDay);
+      d.runMinutes = Math.max(0, Math.min(300, Number(val) || 0));
+      scheduleSave();
+    }
+
+    function addTaskForActiveDay(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-task-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const d = getDayData(activeDay);
+      d.tasks.push({ id: Date.now(), text, done: false });
+      input.value = '';
+      logActivity('task', `افزودن وظیفه: ${text}`);
+      renderToday();
+      scheduleSave();
+    }
+
+    function quickAddTask(text) {
+      const d = getDayData(activeDay);
+      d.tasks.push({ id: Date.now(), text, done: false });
+      logActivity('task', `افزودن وظیفه: ${text}`);
+      renderToday();
+      scheduleSave();
+    }
+
+    function toggleTask(idx) {
+      const d = getDayData(activeDay);
+      const t = d.tasks[idx];
+      if (!t) return;
+      t.done = !t.done;
+      if (t.done) logActivity('task', `تکمیل وظیفه: ${t.text}`);
+      renderToday();
+      scheduleSave();
+    }
+
+    function deleteTask(idx) {
+      const d = getDayData(activeDay);
+      d.tasks.splice(idx, 1);
+      renderToday();
+      scheduleSave();
+    }
+
+    function setMood(val) {
+      const d = getDayData(activeDay);
+      d.mood = val;
+      logActivity('note', `ثبت سطح انرژی: ${toFaNum(val)} از ۵`);
+      renderToday();
+      scheduleSave();
+    }
+
+    function toggleTrigger(tr) {
+      const d = getDayData(activeDay);
+      const idx = d.triggers.indexOf(tr);
+      if (idx > -1) d.triggers.splice(idx, 1);
+      else d.triggers.push(tr);
+      renderToday();
+      scheduleSave();
+    }
+
+    function saveTodayNote() {
+      const d = getDayData(activeDay);
+      d.note = document.getElementById('today-note').value.trim();
+      if (d.note) logActivity('note', `ثبت یادداشت روزانه`);
+      scheduleSave();
+      showToast('یادداشت این روز ذخیره شد ✓');
+    }
+
+    function renderToday() {
+      populateQuickDaySelect();
+      const d = getDayData(activeDay);
+      document.getElementById('today-day-num').textContent = toFaNum(activeDay);
+      document.getElementById('habits-day-label').textContent = toFaNum(activeDay);
+      document.getElementById('tasks-day-label').textContent = toFaNum(activeDay);
+      document.getElementById('today-jalali-date').textContent = getJalaliDateForDay(activeDay);
+      document.getElementById('today-phase-name').textContent = getPhaseInfo(activeDay);
+
+      const score = computeDayScore(activeDay) ?? 0;
+      document.getElementById('today-score-bar').style.width = `${score}%`;
+      document.getElementById('today-score-text').textContent = `${toFaNum(score)}٪`;
+
+      const h = d.habits;
+      document.getElementById('today-habits-container').innerHTML = `
+        <div class="p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${h.wake === 'done' ? 'bg-emerald-500/5 border-emerald-500/40' : h.wake === 'missed' ? 'bg-rose-500/5 border-rose-500/40' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/70'}">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">⏰</span>
+            <div>
+              <div class="font-bold text-xs sm:text-sm">بیداری ساعت ۶:۰۰ صبح (بدون چرت)</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">قانون ۵ ثانیه و ترک تخت</div>
+            </div>
+          </div>
+          <div class="flex gap-1.5 self-end sm:self-center">
+            <button onclick="setHabit('wake','done','بیداری ۶ صبح')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${h.wake === 'done' ? 'bg-emerald-500 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">✅ انجام شد</button>
+            <button onclick="setHabit('wake','missed','بیداری ۶ صبح')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${h.wake === 'missed' ? 'bg-rose-500 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">❌ نشد</button>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border space-y-2.5 ${h.run === 'done' ? 'bg-emerald-500/5 border-emerald-500/40' : h.run === 'village' ? 'bg-amber-500/5 border-amber-500/40' : h.run === 'missed' ? 'bg-rose-500/5 border-rose-500/40' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/70'}">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🏃</span>
+              <div>
+                <div class="font-bold text-xs sm:text-sm">ورزش ساعت ۶:۱۵ صبح</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">دویدن یا تمرین هوازی روستا</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 self-end sm:self-center">
+              <button onclick="setHabit('run','done','دویدن صبحگاهی')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${h.run === 'done' ? 'bg-emerald-500 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">✅ دویدن</button>
+              <button onclick="setHabit('run','village','پلن روستا')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${h.run === 'village' ? 'bg-amber-500 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">🏡 روستا</button>
+              <button onclick="setHabit('run','missed','ورزش صبحگاهی')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${h.run === 'missed' ? 'bg-rose-500 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">❌ نشد</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700/50">
+            <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">مدت تمرین امروز (دقیقه):</span>
+            <input type="number" min="0" max="300" value="${d.runMinutes || ''}" placeholder="مثلاً ۲۰" oninput="updateRunMinutes(this.value)" class="w-20 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-mono text-center focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${h.phone === 'done' ? 'bg-emerald-500/5 border-emerald-500/40' : h.phone === 'missed' ? 'bg-rose-500/5 border-rose-500/40' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/70'}">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🌙</span>
+            <div>
+              <div class="font-bold text-xs sm:text-sm">قانون خاموشی گوشی ساعت ۲۲:۳۰</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">گوشی بیرون از اتاق / دور از تخت</div>
+            </div>
+          </div>
+          <div class="flex gap-1.5 self-end sm:self-center">
+            <button onclick="setHabit('phone','done','خاموشی گوشی ۲۲:۳۰')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${h.phone === 'done' ? 'bg-emerald-500 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">✅ انجام شد</button>
+            <button onclick="setHabit('phone','missed','خاموشی گوشی ۲۲:۳۰')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${h.phone === 'missed' ? 'bg-rose-500 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">❌ نشد</button>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${h.clean === 'done' ? 'bg-emerald-500/5 border-emerald-500/40' : h.clean === 'missed' ? 'bg-rose-500/5 border-rose-500/40' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/70'}">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🛡️</span>
+            <div>
+              <div class="font-bold text-xs sm:text-sm">روز پاک و مدیریت عادت بد</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">کنترل محرک‌ها و حفظ زنجیره</div>
+            </div>
+          </div>
+          <div class="flex gap-1.5 self-end sm:self-center">
+            <button onclick="setHabit('clean','done','روز پاک')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${h.clean === 'done' ? 'bg-emerald-500 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">✅ روز پاک</button>
+            <button onclick="setHabit('clean','missed','لغزش عادت')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${h.clean === 'missed' ? 'bg-rose-500 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700'}">❌ لغزش</button>
+          </div>
+        </div>
+      `;
+
+      const doneCount = d.tasks.filter(t => t.done).length;
+      document.getElementById('tasks-progress-badge').textContent = `${toFaNum(doneCount)} از ${toFaNum(d.tasks.length)} انجام شده`;
+      const tasksEl = document.getElementById('today-tasks-list');
+      if (d.tasks.length === 0) {
+        tasksEl.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">هنوز وظیفه‌ای برای روز ${toFaNum(activeDay)} ثبت نکرده‌ای.</div>`;
+      } else {
+        tasksEl.innerHTML = d.tasks.map((t, i) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70">
+            <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${i})" class="w-4 h-4 accent-emerald-500 rounded" />
+              <span class="text-xs sm:text-sm ${t.done ? 'line-through text-slate-400' : 'font-medium'}">${escapeHtml(t.text)}</span>
+            </label>
+            <button onclick="deleteTask(${i})" title="حذف" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 text-xs transition">✕</button>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('mood-selector').innerHTML = MOODS.map(m => `
+        <button onclick="setMood(${m.val})" class="py-2 px-1 rounded-2xl border flex flex-col items-center gap-0.5 transition ${
+          d.mood === m.val
+            ? 'bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-400 scale-105'
+            : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-500'
+        }">
+          <span class="text-lg">${m.icon}</span>
+          <span class="text-[10px] font-bold">${m.label}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('today-triggers').innerHTML = TRIGGERS.map(tr => {
+        const active = d.triggers.includes(tr);
+        return `
+          <button onclick="toggleTrigger('${tr}')" class="px-2.5 py-1 rounded-xl text-xs font-bold transition ${
+            active ? 'bg-rose-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+          }">${tr}</button>
+        `;
+      }).join('');
+
+      document.getElementById('today-note').value = d.note || '';
+    }
+
+    // ==================== تب ۲: نقشه ۱۰۰ روز ====================
+    function renderMap100() {
+      const phases = [
+        { title: 'پله ۱: شکستن چرت ۶ تا ۷ صبح (روز ۱ تا ۱۵)', start: 1, end: 15 },
+        { title: 'پله ۲: ایجاد ریتم و حذف محرک‌ها (روز ۱۶ تا ۳۵)', start: 16, end: 35 },
+        { title: 'پله ۳: عبور از مرز ۶۶ روز (روز ۳۶ تا ۶۵)', start: 36, end: 65 },
+        { title: 'پله ۴: هویت جدید تا نوروز (روز ۶۶ تا ۱۰۰)', start: 66, end: 100 }
+      ];
+      const todayDay = getCalculatedTodayDay();
+      document.getElementById('grid-100-container').innerHTML = phases.map(p => {
+        let cells = '';
+        for (let i = p.start; i <= p.end; i++) {
+          const score = computeDayScore(i);
+          const d = appState.days[String(i)];
+          const hasRelapse = d && d.habits && d.habits.clean === 'missed';
+          let cls = 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 border-slate-200 dark:border-slate-700';
+          if (score !== null) {
+            if (hasRelapse || score < 40) cls = 'bg-rose-500 text-white border-rose-400';
+            else if (score < 80) cls = 'bg-amber-500 text-white border-amber-400';
+            else cls = 'bg-emerald-500 text-white border-emerald-400';
+          }
+          cells += `
+            <button onclick="openDayFromMap(${i})" class="aspect-square rounded-xl border flex flex-col items-center justify-center transition hover:scale-105 active:scale-95 ${cls} ${i === todayDay ? 'ring-2 ring-sky-400 ring-offset-2 dark:ring-offset-slate-900' : ''}">
+              <span class="text-xs font-extrabold">${toFaNum(i)}</span>
+              ${score !== null ? `<span class="text-[9px] opacity-90">${toFaNum(score)}٪</span>` : ''}
+            </button>
+          `;
+        }
+        return `
+          <div>
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">${p.title}</div>
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">${cells}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== تب ۳: نمودارها و مربی هوشمند آفلاین ====================
+    function calculateStatsSummary() {
+      let streak = 0, maxStreak = 0, totalRunMins = 0, totalTasksDone = 0, totalTasksAll = 0;
+      let cleanDays = 0, wakeDone = 0, runDone = 0, villageDone = 0, phoneDone = 0;
+      let recordedDays = 0, scoreSum = 0, moodSum = 0, moodCount = 0;
+      let latePhoneAndMissedWake = 0;
+      const dailyScores = [];
+      const triggerCounts = {};
+
+      for (let i = 1; i <= 100; i++) {
+        const s = computeDayScore(i);
+        dailyScores.push(s ?? 0);
+        const d = appState.days[String(i)];
+        if (s !== null) {
+          recordedDays++;
+          scoreSum += s;
+          if (s >= 60 && !(d && d.habits && d.habits.clean === 'missed')) {
+            streak++;
+            if (streak > maxStreak) maxStreak = streak;
+          } else {
+            streak = 0;
+          }
+        }
+        if (d) {
+          totalRunMins += Number(d.runMinutes || 0);
+          if (d.mood > 0) { moodSum += d.mood; moodCount++; }
+          if (d.tasks) {
+            totalTasksAll += d.tasks.length;
+            totalTasksDone += d.tasks.filter(t => t.done).length;
+          }
+          const h = d.habits || {};
+          if (h.wake === 'done') wakeDone++;
+          if (h.run === 'done') runDone++;
+          if (h.run === 'village') villageDone++;
+          if (h.phone === 'done') phoneDone++;
+          if (h.clean === 'done') cleanDays++;
+          if (h.phone === 'missed' && h.wake === 'missed') latePhoneAndMissedWake++;
+          if (d.triggers) {
+            d.triggers.forEach(tr => triggerCounts[tr] = (triggerCounts[tr] || 0) + 1);
+          }
+        }
+      }
+
+      const denom = Math.max(1, recordedDays);
+      return {
+        maxStreak,
+        totalRunMins,
+        totalTasksDone,
+        totalTasksAll,
+        cleanDays,
+        recordedDays,
+        latePhoneAndMissedWake,
+        avgMood: moodCount > 0 ? (moodSum / moodCount).toFixed(1) : null,
+        avgScore: recordedDays > 0 ? Math.round(scoreSum / recordedDays) : 0,
+        dailyScores,
+        breakdown: {
+          wake: Math.round((wakeDone / denom) * 100),
+          run: Math.round((runDone / denom) * 100),
+          village: Math.round((villageDone / denom) * 100),
+          phone: Math.round((phoneDone / denom) * 100),
+          clean: Math.round((cleanDays / denom) * 100),
+          tasks: totalTasksAll > 0 ? Math.round((totalTasksDone / totalTasksAll) * 100) : 0
+        },
+        triggerCounts
+      };
+    }
+
+    function setChartView(type) {
+      chartViewType = type;
+      document.getElementById('btn-chart-bar').className = `px-2.5 py-1 rounded-lg text-xs font-bold ${type === 'bar' ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+      document.getElementById('btn-chart-line').className = `px-2.5 py-1 rounded-lg text-xs font-bold ${type === 'line' ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+      renderCharts();
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const stats = calculateStatsSummary();
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#cbd5e1' : '#334155';
+      const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.2)';
+
+      const ctx1 = document.getElementById('chart-100-days').getContext('2d');
+      if (chart100Instance) chart100Instance.destroy();
+
+      const labels100 = Array.from({ length: 100 }, (_, i) => `روز ${toFaNum(i + 1)}`);
+      const barColors = stats.dailyScores.map(v => v >= 80 ? '#10b981' : v >= 40 ? '#f59e0b' : v > 0 ? '#f43f5e' : (isDark ? '#1e293b' : '#e2e8f0'));
+
+      chart100Instance = new Chart(ctx1, {
+        type: chartViewType,
+        data: {
+          labels: labels100,
+          datasets: [{
+            label: 'امتیاز روزانه (٪)',
+            data: stats.dailyScores,
+            backgroundColor: chartViewType === 'bar' ? barColors : 'rgba(16, 185, 129, 0.2)',
+            borderColor: '#10b981',
+            borderWidth: chartViewType === 'line' ? 2 : 0,
+            borderRadius: 4,
+            fill: chartViewType === 'line',
+            tension: 0.3,
+            pointRadius: chartViewType === 'line' ? 2.5 : 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { rtl: true, titleFont: { family: 'Vazirmatn' }, bodyFont: { family: 'Vazirmatn' } }
+          },
+          scales: {
+            y: { min: 0, max: 100, ticks: { color: textColor, font: { family: 'Vazirmatn', size: 11 } }, grid: { color: gridColor } },
+            x: { ticks: { color: textColor, font: { family: 'Vazirmatn', size: 10 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 25 }, grid: { display: false } }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('chart-breakdown').getContext('2d');
+      if (chartBreakdownInstance) chartBreakdownInstance.destroy();
+      const b = stats.breakdown;
+      chartBreakdownInstance = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: ['بیداری ۶ صبح', 'دویدن', 'پلن روستا', 'خاموشی ۲۲:۳۰', 'روز پاک', 'وظایف روزانه'],
+          datasets: [{
+            label: 'درصد موفقیت (٪)',
+            data: [b.wake, b.run, b.village, b.phone, b.clean, b.tasks],
+            backgroundColor: ['#0ea5e9', '#10b981', '#f59e0b', '#6366f1', '#a855f7', '#14b8a6'],
+            borderRadius: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { min: 0, max: 100, ticks: { color: textColor, font: { family: 'Vazirmatn' } }, grid: { color: gridColor } },
+            x: { ticks: { color: textColor, font: { family: 'Vazirmatn', size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderAnalytics() {
+      const s = calculateStatsSummary();
+      document.getElementById('an-streak').textContent = `${toFaNum(s.maxStreak)} روز`;
+      document.getElementById('an-run-mins').textContent = `${toFaNum(s.totalRunMins)} دقیقه`;
+      document.getElementById('an-tasks-done').textContent = `${toFaNum(s.totalTasksDone)} کار`;
+      document.getElementById('an-clean-days').textContent = `${toFaNum(s.cleanDays)} روز`;
+      document.getElementById('an-avg-score').textContent = `${toFaNum(s.avgScore)}٪`;
+      renderCharts();
+    }
+
+    // ==================== موتور تحلیل هوشمند ۱۰۰٪ آفلاین ====================
+    function runAiAnalysis() {
+      const box = document.getElementById('ai-result-box');
+      box.classList.remove('hidden');
+      const s = calculateStatsSummary();
+
+      if (s.recordedDays === 0) {
+        box.textContent = 'هنوز روزی ثبت نکرده‌ای! حداقل ۱ تا ۳ روز از عادت‌ها و وظایف را در تب «امروز» ثبت کن تا تحلیل دقیق الگوها و راهکارهای اختصاصی تو آماده شود.';
+        return;
+      }
+
+      const b = s.breakdown;
+      const habitPairs = [
+        { name: 'بیداری ساعت ۶ صبح', val: b.wake },
+        { name: 'ورزش (دویدن + روستا)', val: Math.min(100, b.run + b.village) },
+        { name: 'خاموشی گوشی ساعت ۲۲:۳۰', val: b.phone },
+        { name: 'روز پاک', val: b.clean }
+      ];
+      habitPairs.sort((a, c) => c.val - a.val);
+      const strongest = habitPairs[0];
+      const weakest = habitPairs[habitPairs.length - 1];
+
+      const sortedTriggers = Object.entries(s.triggerCounts).sort((a, c) => c[1] - a[1]);
+      const topTriggerText = sortedTriggers.length > 0
+        ? sortedTriggers.slice(0, 3).map(([k, v]) => `«${k}» (${toFaNum(v)} بار)`).join('، ')
+        : 'تا الان محرکی ثبت نشده است.';
+
+      const avgRunPerDay = Math.round(s.totalRunMins / Math.max(1, s.recordedDays));
+      const trendLabel = s.avgScore >= 80 ? 'عالی و پرشتاب 🔥' : s.avgScore >= 60 ? 'رو به رشد و امیدوارکننده 💪' : 'نیازمند تثبیت قدم‌های کوچک 🌱';
+
+      const tips = [];
+      if (b.phone < 70 || s.latePhoneAndMissedWake > 0) {
+        tips.push('• ساعت ۲۲:۱۵ آلارم «پارک گوشی» بگذار و گوشی را بیرون از اتاق به شارژ بزن؛ بیشترین اثر را روی بیداری ۶ صبح دارد.');
+      }
+      if (b.run + b.village < 70) {
+        tips.push('• لباس و کفش ورزشی را شب قبل آماده بگذار. اگر حوصله دویدن نبود، فقط ۵ دقیقه اول تایمر تمرین روستا را بزن تا قفل شروع بشکند.');
+      }
+      if (sortedTriggers.length > 0) {
+        tips.push(`• اصلی‌ترین محرک تو «${sortedTriggers[0][0]}» بوده؛ به محض شروع این موقعیت، بدون فکر وارد تب SOS شو و تایمر ۱۵ دقیقه را استارت بزن.`);
+      }
+      if (tips.length < 3) {
+        tips.push('• هر شب فقط ۲ تا ۳ وظیفه کوچک و قطعی برای فردا بنویس تا درصد تکمیل وظایف بالای ۸۰٪ بماند و دوپامین سالم بگیری.');
+      }
+
+      box.textContent =
+`۱) تحلیل کلی روند و نقاط قوت:
+تا اینجا ${toFaNum(s.recordedDays)} روز از چالش را ثبت کرده‌ای و میانگین کل تو ${toFaNum(s.avgScore)}٪ است (${trendLabel}). رکورد متوالی تو ${toFaNum(s.maxStreak)} روز و مجموع ورزش تو ${toFaNum(s.totalRunMins)} دقیقه بوده است. قوی‌ترین نقطه قوت تو «${strongest.name}» با ${toFaNum(strongest.val)}٪ موفقیت است.${s.avgMood ? ` میانگین سطح انرژی ثبت‌شده: ${toFaNum(s.avgMood)} از ۵.` : ''}
+
+۲) شناسایی الگوی محرک‌ها و نقاط ضعف:
+بیشترین جای رشد در «${weakest.name}» (${toFaNum(weakest.val)}٪) است. پرتکرارترین محرک‌های ثبت‌شده: ${topTriggerText}${s.latePhoneAndMissedWake > 0 ? `\n⚠️ الگوی کشف‌شده: در ${toFaNum(s.latePhoneAndMissedWake)} روز، اجرا نشدن قانون ۲۲:۳۰ گوشی مستقیم باعث از دست رفتن بیداری ۶ صبح شده است.` : ''}
+
+۳) تحلیل نظم خواب و ورزش:
+نرخ بیداری ۶ صبح ${toFaNum(b.wake)}٪ و خاموشی گوشی ${toFaNum(b.phone)}٪ است. در بخش ورزش، دویدن ${toFaNum(b.run)}٪ و پلن جایگزین روستا ${toFaNum(b.village)}٪ ثبت شده (میانگین ${toFaNum(avgRunPerDay)} دقیقه در هر روز ثبت‌شده).
+
+۴) راهکارهای دقیق و عملی برای هفته آینده:
+${tips.slice(0, 3).join('\n')}`;
+    }
+
+    function quickCoachAsk(topic) {
+      document.getElementById('ai-question-input').value = topic;
+      askAiCoach({ preventDefault: () => {} });
+    }
+
+    function askAiCoach(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-question-input');
+      const q = input.value.trim();
+      if (!q) return;
+      const box = document.getElementById('ai-qa-box');
+      box.classList.remove('hidden');
+
+      const s = calculateStatsSummary();
+      const b = s.breakdown;
+      let reply = '';
+
+      if (/خواب|بیدار|صبح|چرت|۶|6/.test(q)) {
+        reply = `⏰ وضعیت بیداری ۶ صبح تو الان ${toFaNum(b.wake)}٪ است.\n\nبرای تثبیت بیداری بدون چرت:\n۱) زنگ گوشی را ۲ متر دورتر از تخت بگذار تا مجبور به بلند شدن شوی.\n۲) به محض قطع زنگ، قانون ۵ ثانیه را اجرا کن و مستقیم صورتت را با آب سرد بشور.\n۳) خاموشی گوشی در ساعت ۲۲:۳۰ (فعلاً ${toFaNum(b.phone)}٪) کلید اصلی خواب عمیق است.`;
+      } else if (/دوید|ورزش|روستا|تمرین|باران/.test(q)) {
+        reply = `🏃 مجموع ورزش تو تا الان ${toFaNum(s.totalRunMins)} دقیقه است (دویدن ${toFaNum(b.run)}٪ | پلن روستا ${toFaNum(b.village)}٪).\n\nراهکار عملی:\n۱) در سفر به روستا یا هوای سرد، اصلاً به خودت سخت نگیر؛ مستقیم تایمر ۱۵ دقیقه‌ای اتاق در تب «۱۰۰ روز» را بزن.\n۲) در روزهای کم‌انرژی فقط کفش را بپوش و ۵ دقیقه پیاده‌روی تند کن؛ معمولاً بعد از دقیقه ۵ بدن گرم می‌شود و ادامه می‌دهی.`;
+      } else if (/وسوسه|لغزش|عادت|پاک|محرک|تنها/.test(q)) {
+        const topTr = Object.entries(s.triggerCounts).sort((a, c) => c[1] - a[1])[0];
+        reply = `🛡️ تا الان ${toFaNum(s.cleanDays)} روز پاک (${toFaNum(b.clean)}٪) داشته‌ای.${topTr ? ` پرتکرارترین محرک تو «${topTr[0]}» بوده است.` : ''}\n\nقانون طلایی کنترل موج:\n۱) به محض حس تنهایی یا بیکاری، قبل از اینکه وسوسه اوج بگیرد از اتاق خارج شو.\n۲) در تب SOS تایمر ۱۵ دقیقه + تنفس ۴-۷-۸ را بزن؛ پیک هورمونی وسوسه معمولاً زیر ۱۵ دقیقه فروکش می‌کند.\n۳) اگر لغزشی بود، خودسرزنشی نکن؛ فقط محرکش را تیک بزن و روز بعد زنجیره را از نو بچسبان.`;
+      } else if (/گوشی|شب|تخت|۲۲|اینستا/.test(q)) {
+        reply = `🌙 نرخ اجرای قانون ۲۲:۳۰ تو ${toFaNum(b.phone)}٪ است.\n\nیک ترفند ساده و قطعی:\nساعت ۲۲:۲۵ گوشی را روی حالت هواپیما یا Do Not Disturb بگذار و شارژر را بیرون از اتاق وصل کن. بردن گوشی به تخت هم خواب ۶ صبح را خراب می‌کند و هم اصلی‌ترین محرک لغزش شبانه است.`;
+      } else {
+        reply = `📊 بر اساس آمار فعلی تو (${toFaNum(s.recordedDays)} روز ثبت‌شده | میانگین ${toFaNum(s.avgScore)}٪ | رکورد ${toFaNum(s.maxStreak)} روز):\n\nبرای پیشرفت سریع‌تر در هفته پیش رو روی کوچک‌ترین قدم تمرکز کن: ساعت ۲۲:۳۰ گوشی را کنار بگذار، صبح فقط ۱۵ دقیقه حرکت کن (دویدن یا پلن روستا) و هر روز حداکثر ۳ وظیفه واضح بنویس. اگر درباره خواب، دویدن، روستا یا کنترل وسوسه سوال دقیق‌تری داری، کلمه‌اش را بنویس تا راهنمای اختصاصی بدهم.`;
+      }
+
+      box.textContent = reply;
+      input.value = '';
+    }
+
+    // ==================== تب ۴: SOS و تنفس ۴-۷-۸ ====================
+    let sosInterval = null, sosRunning = false, sosSec = 15 * 60;
+    function playBeep(freq = 880, dur = 0.2) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch {}
+    }
+
+    function toggleSosTimer() {
+      const btn = document.getElementById('sos-btn');
+      if (sosRunning) {
+        clearInterval(sosInterval);
+        sosRunning = false;
+        btn.textContent = '▶ ادامه';
+      } else {
+        sosRunning = true;
+        btn.textContent = '⏸ توقف';
+        sosInterval = setInterval(() => {
+          sosSec--;
+          const mm = String(Math.floor(sosSec / 60)).padStart(2, '0');
+          const ss = String(sosSec % 60).padStart(2, '0');
+          document.getElementById('sos-timer').textContent = `${mm}:${ss}`;
+          if (sosSec <= 0) {
+            clearInterval(sosInterval);
+            sosRunning = false;
+            playBeep(990, 0.4);
+            btn.textContent = '🛡️ پیروز شدی!';
+            recordSosVictory();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetSosTimer() {
+      clearInterval(sosInterval);
+      sosRunning = false;
+      sosSec = 15 * 60;
+      document.getElementById('sos-timer').textContent = '15:00';
+      document.getElementById('sos-btn').textContent = '▶ شروع ۱۵ دقیقه';
+    }
+
+    function recordSosVictory() {
+      logActivity('sos', 'عبور موفق از موج وسوسه (قانون ۱۵ دقیقه) 🛡️', activeDay);
+      scheduleSave();
+      showToast('آفرین! پیروزی تو در تاریخچه امروز ثبت شد 🛡️');
+    }
+
+    let breathActive = false, breathTimers = [];
+    function runBreath() {
+      if (!breathActive) return;
+      const c = document.getElementById('breath-circle');
+      const t = document.getElementById('breath-text');
+      c.className = 'breath-circle breath-inhale w-20 h-20 rounded-full bg-emerald-500/40 border-2 border-emerald-400 flex items-center justify-center';
+      t.textContent = 'دم (۴)';
+      breathTimers.push(setTimeout(() => {
+        if (!breathActive) return;
+        c.className = 'breath-circle breath-hold w-20 h-20 rounded-full bg-amber-500/40 border-2 border-amber-400 flex items-center justify-center';
+        t.textContent = 'حبس (۷)';
+      }, 4000));
+      breathTimers.push(setTimeout(() => {
+        if (!breathActive) return;
+        c.className = 'breath-circle breath-exhale w-20 h-20 rounded-full bg-sky-500/30 border-2 border-sky-400 flex items-center justify-center';
+        t.textContent = 'بازدم (۸)';
+      }, 11000));
+      breathTimers.push(setTimeout(() => { if (breathActive) runBreath(); }, 19000));
+    }
+
+    function toggleBreathing() {
+      const btn = document.getElementById('breath-btn');
+      if (breathActive) {
+        breathActive = false;
+        breathTimers.forEach(clearTimeout);
+        breathTimers = [];
+        document.getElementById('breath-circle').className = 'breath-circle w-20 h-20 rounded-full bg-sky-500/30 border-2 border-sky-400 flex items-center justify-center';
+        document.getElementById('breath-text').textContent = 'آماده';
+        btn.textContent = 'شروع راهنمای تنفس';
+      } else {
+        breathActive = true;
+        btn.textContent = 'توقف تنفس';
+        runBreath();
+      }
+    }
+
+    // ==================== تایمر تمرین روستا ====================
+    let woInt = null, woRun = false, woRound = 1, woIdx = 0, woRest = false, woSec = 45;
+    function updateWoUI() {
+      const mm = String(Math.floor(woSec / 60)).padStart(2, '0');
+      const ss = String(woSec % 60).padStart(2, '0');
+      document.getElementById('wo-timer').textContent = `${mm}:${ss}`;
+      document.getElementById('wo-round').textContent = `دور ${toFaNum(woRound)} از ۳`;
+      document.getElementById('wo-badge').textContent = woRest ? 'استراحت کوتاه' : (woRun ? 'در حال اجرا 💪' : 'آماده شروع');
+      document.getElementById('wo-ex-name').textContent = woRest ? `بعدی: ${WORKOUT_EXERCISES[woIdx].name}` : `${toFaNum(woIdx + 1)}. ${WORKOUT_EXERCISES[woIdx].name}`;
+      document.getElementById('wo-list').innerHTML = WORKOUT_EXERCISES.map((ex, i) => `
+        <div class="p-3 rounded-2xl border flex items-center justify-between ${i === woIdx && woRun ? 'bg-amber-500/15 border-amber-500' : 'bg-white dark:bg-slate-800/70 border-slate-200 dark:border-slate-700'}">
+          <div>
+            <div class="font-bold text-xs sm:text-sm">${toFaNum(i + 1)}. ${ex.name}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">${ex.desc}</div>
+          </div>
+          <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-700">۴۵ث</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleWorkoutTimer() {
+      const btn = document.getElementById('wo-btn');
+      if (woRun) {
+        clearInterval(woInt);
+        woRun = false;
+        btn.textContent = '▶ ادامه';
+      } else {
+        woRun = true;
+        btn.textContent = '⏸ توقف';
+        playBeep(660, 0.15);
+        woInt = setInterval(() => {
+          woSec--;
+          if (woSec <= 0) {
+            playBeep(880, 0.25);
+            if (!woRest) {
+              woRest = true;
+              woSec = 15;
+              woIdx++;
+              if (woIdx >= WORKOUT_EXERCISES.length) {
+                woIdx = 0;
+                woRound++;
+                if (woRound > 3) {
+                  clearInterval(woInt);
+                  woRun = false;
+                  btn.textContent = '🎉 تمام شد!';
+                  logActivity('habit', 'تکمیل تایمر ۱۵ دقیقه‌ای تمرین روستا 🏡');
+                  scheduleSave();
+                  showToast('آفرین! تمرین ۱۵ دقیقه‌ای روستا کامل شد 💪');
+                  return;
+                }
+              }
+            } else {
+              woRest = false;
+              woSec = 45;
+            }
+          }
+          updateWoUI();
+        }, 1000);
+      }
+      updateWoUI();
+    }
+
+    function resetWorkoutTimer() {
+      clearInterval(woInt);
+      woRun = false; woRound = 1; woIdx = 0; woRest = false; woSec = 45;
+      document.getElementById('wo-btn').textContent = '▶ شروع تمرین';
+      updateWoUI();
+    }
+
+    // ==================== تب ۵: تاریخچه فعالیت‌ها و پشتیبان‌گیری ====================
+    function renderActivityLog() {
+      document.getElementById('start-date-input').value = appState.startDate;
+      const filter = document.getElementById('log-filter-type').value;
+      const list = document.getElementById('activity-log-list');
+      const items = appState.activityLog.filter(it => filter === 'all' || it.type === filter);
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">هنوز فعالیتی ثبت نشده است.</div>`;
+        return;
+      }
+
+      const icons = { habit: '⚡', task: '🎯', sos: '🛡️', note: '📝' };
+      list.innerHTML = items.map(it => `
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-base">${icons[it.type] || '📌'}</span>
+            <div>
+              <div class="text-xs sm:text-sm font-bold">${escapeHtml(it.text)}</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">روز ${toFaNum(it.day)} • ساعت ${it.ts}</div>
+            </div>
+          </div>
+          <button onclick="openDayFromMap(${it.day})" class="px-2 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-700 text-[10px] font-bold hover:bg-emerald-500 hover:text-white transition">مشاهده</button>
+        </div>
+      `).join('');
+    }
+
+    function updateStartDate() {
+      const val = document.getElementById('start-date-input').value;
+      if (!val) return;
+      appState.startDate = val;
+      activeDay = getCalculatedTodayDay();
+      renderAll();
+      scheduleSave();
+      showToast('تاریخ شروع ذخیره شد ✓');
+    }
+
+    function copyBackupText() {
+      const text = JSON.stringify(appState);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('متن پشتیبان کپی شد؛ در پیام‌های ذخیره‌شده نگه دار ✓'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('متن پشتیبان کپی شد ✓');
+      } catch {
+        showToast('کپی انجام نشد؛ از دکمه فایل JSON استفاده کن');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openRestoreTextModal() {
+      document.getElementById('restore-json-textarea').value = '';
+      const m = document.getElementById('restore-text-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeRestoreTextModal() {
+      const m = document.getElementById('restore-text-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function confirmRestoreText() {
+      const raw = document.getElementById('restore-json-textarea').value.trim();
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.days === 'object') {
+          appState.startDate = parsed.startDate || todayISO;
+          appState.theme = parsed.theme || appState.theme;
+          appState.days = parsed.days;
+          appState.activityLog = Array.isArray(parsed.activityLog) ? parsed.activityLog : [];
+          applyTheme(appState.theme);
+          closeRestoreTextModal();
+          renderAll();
+          scheduleSave();
+          showToast('اطلاعات با موفقیت بازگردانی شد ✓');
+        } else {
+          showToast('ساختار متن پشتیبان معتبر نیست ❌');
+        }
+      } catch {
+        showToast('متن JSON معتبر نیست ❌');
+      }
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nowruz-100-backup-${todayISO}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('فایل پشتیبان آماده شد ⬇️');
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && typeof parsed.days === 'object') {
+            appState.startDate = parsed.startDate || todayISO;
+            appState.days = parsed.days;
+            appState.activityLog = parsed.activityLog || [];
+            renderAll();
+            scheduleSave();
+            showToast('اطلاعات با موفقیت بازگردانی شد ✓');
+          }
+        } catch {
+          showToast('فایل JSON معتبر نیست ❌');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function confirmResetData() {
+      appState.days = {};
+      appState.activityLog = [];
+      appState.startDate = todayISO;
+      activeDay = 1;
+      closeResetModal();
+      renderAll();
+      scheduleSave();
+      showToast('کل داده‌ها بازنشانی شدند');
+    }
+
+    // ==================== شمارش معکوس زنده نوروز ۱۴۰۶ ====================
+    function updateCountdown() {
+      const nowruz = new Date('2027-03-21T00:00:00+03:30').getTime();
+      const diff = Math.max(0, nowruz - Date.now());
+      document.getElementById('cd-days').textContent = toFaNum(Math.floor(diff / 86400000));
+      document.getElementById('cd-hours').textContent = toFaNum(String(Math.floor((diff / 3600000) % 24)).padStart(2, '0'));
+      document.getElementById('cd-mins').textContent = toFaNum(String(Math.floor((diff / 60000) % 60)).padStart(2, '0'));
+      document.getElementById('cd-secs').textContent = toFaNum(String(Math.floor((diff / 1000) % 60)).padStart(2, '0'));
+    }
+
+    function renderAll() {
+      renderToday();
+      updateWoUI();
+      if (currentTab === 'map') renderMap100();
+      if (currentTab === 'analytics') renderAnalytics();
+      if (currentTab === 'activity') renderActivityLog();
+    }
+
+    window.onload = function () {
+      loadFromLocal();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      switchTab('today');
+      renderAll();
+    };
+  </script>
+</body>
+</html>
