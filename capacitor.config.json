@@ -1,0 +1,17 @@
+{
+  "appId": "ir.nowruz100.challenge",
+  "appName": "چالش ۱۰۰ روزه",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f172a"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1400,
+      "launchAutoHide": true,
+      "backgroundColor": "#0f172a",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    }
+  }
+}
